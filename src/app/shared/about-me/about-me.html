@@ -1,0 +1,116 @@
+<section class="relative overflow-hidden rounded-2xl border border-[#593280]/70
+         bg-gradient-to-br from-gray-900 via-[#15111b] to-gray-900
+         shadow-xl shadow-black/30">
+  <!-- Decoración de fondo -->
+  <div class="absolute -right-32 -top-32 h-80 w-80 rounded-full
+           bg-[#593280]/10 blur-3xl"></div>
+
+  <div class="relative mx-auto grid max-w-5xl items-center gap-10
+           px-6 py-10 md:grid-cols-2 md:px-10 md:py-14">
+
+    <!-- IMAGEN -->
+    <div class="group relative">
+
+      <!-- Glow -->
+      <div class="absolute -inset-2 rounded-2xl bg-[#593280]/20
+               blur-xl transition duration-500
+               group-hover:bg-[#593280]/40"></div>
+
+      <img src="assets/images/ajjGhibli.png" alt="Adrián Jiménez" class="relative h-auto w-full rounded-2xl
+               border border-[#593280]/70
+               object-cover shadow-2xl shadow-black/40
+               transition-transform duration-500
+               group-hover:scale-[1.02]" />
+
+    </div>
+
+
+    <!-- CONTENIDO -->
+    <div class="relative">
+
+      <!-- Badge -->
+      <span class="mb-4 inline-flex items-center gap-2 rounded-full
+               border border-[#593280]/60 bg-[#593280]/10
+               px-3 py-1 text-xs font-semibold
+               tracking-wider text-[#b88cff]">
+        <span class="h-2 w-2 rounded-full bg-[#8B5CF6]"></span>
+        {{ languageService.t('fullStackDeveloper').toUpperCase() }}
+      </span>
+
+
+      <!-- Nombre -->
+      <h2 class="mb-2 text-4xl font-extrabold tracking-tight
+               text-white md:text-5xl">
+        Adrián
+        <span class="text-[#a855f7]">
+          Jiménez
+        </span>
+      </h2>
+
+
+      <!-- Línea decorativa -->
+      <div class="mb-6 h-1 w-16 rounded-full bg-[#593280]"></div>
+
+
+      <!-- Descripción -->
+      <p class="mb-8 leading-relaxed text-gray-400 md:text-lg">
+        {{ languageService.t('aboutParagraph1') }}
+      </p>
+
+      <p class="mb-8 leading-relaxed text-gray-400 md:text-lg">
+        {{ languageService.t('aboutParagraph3') }}
+      </p>
+
+
+      <!-- BOTÓN -->
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=adrijj2004@gmail.com" target="_blank"
+        rel="noopener noreferrer" class="group relative inline-flex items-center
+         gap-3 overflow-hidden rounded-xl
+         border border-[#8B5CF6]
+         bg-[#593280]/20
+         px-6 py-3.5
+         font-semibold text-white
+         shadow-lg shadow-[#593280]/20
+         transition-all duration-300
+         hover:-translate-y-1
+         hover:bg-[#593280]
+         hover:shadow-xl hover:shadow-[#593280]/40">
+
+        <!-- Animated background -->
+        <span class="absolute inset-0
+           origin-left scale-x-0
+           bg-[#6D3FA3]
+           transition-transform duration-500
+           ease-[cubic-bezier(0.77,0,0.175,1)]
+           group-hover:scale-x-100"></span>
+
+
+        <!-- Mail icon -->
+        <svg class="relative z-10 h-5 w-5
+           transition-transform duration-300
+           group-hover:scale-110" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825-.412-1.412T4 4h16q.825 0 1.413.588T22 6v12q0 .825-.587 1.413T20 20zm8-7l8-5V6l-8 5l-8-5v2z" />
+        </svg>
+
+
+        <!-- Text -->
+        <span class="relative z-10">
+          {{ languageService.t('contactMe') }}
+        </span>
+
+
+        <!-- Arrow -->
+        <svg class="relative z-10 h-4 w-4
+           transition-transform duration-300
+           group-hover:translate-x-1" fill="none" viewBox="0 0 14 10">
+          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M1 5h12m0 0L9 1m4 4L9 9" />
+        </svg>
+
+      </a>
+
+    </div>
+
+  </div>
+</section>
