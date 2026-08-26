@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { LanguageService } from '../../core/language.service';
 
 @Component({
   selector: 'app-cta',
@@ -7,5 +8,5 @@ import { Component } from '@angular/core';
   styleUrl: './cta.scss'
 })
 export class Cta {
-
+  constructor(public languageService: LanguageService) {}
 }

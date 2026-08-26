@@ -1,5 +1,4 @@
 import { Component, HostListener, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
 import { Navbar } from './shared/navbar/navbar';
 import { Footer } from './shared/footer/footer';
 import { Card } from './shared/card/card';
@@ -7,10 +6,11 @@ import { LongCard } from './shared/long-card/long-card';
 import { SkillsCard } from './skills-card/skills-card';
 import { AboutMe } from './shared/about-me/about-me';
 import { Cta } from './shared/cta/cta';
+import { LanguageService } from './core/language.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Navbar, Footer, Card, LongCard, SkillsCard, AboutMe, Cta],
+  imports: [Navbar, Footer, Card, LongCard, SkillsCard, AboutMe, Cta],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
@@ -19,9 +19,11 @@ export class App {
 
   showScrollTopButton = false;
 
+  constructor(public languageService: LanguageService) {}
+
   @HostListener('window:scroll', [])
   onWindowScroll() {
-    this.showScrollTopButton = window.pageYOffset > 200; // aparece al scrollear 200px
+    this.showScrollTopButton = window.pageYOffset > 200;
   }
 
   scrollToTop() {

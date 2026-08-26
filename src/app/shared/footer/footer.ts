@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { LanguageService } from '../../core/language.service';
 
 @Component({
   selector: 'app-footer',
@@ -9,4 +10,6 @@ import { Component, Input } from '@angular/core';
 export class Footer {
   @Input() title!: string;
   @Input() description!: string;
+
+  constructor(public languageService: LanguageService) {}
 }

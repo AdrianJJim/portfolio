@@ -1,102 +1,317 @@
 <app-navbar></app-navbar>
 
-<!-- Sección de presentación -->
-<section id="inicio" class="h-[50vh] flex flex-col justify-center items-center text-center p-8 mt-16 border-b"
-  style="border-color:#593280;">
-  <a class="mb-4 hidden md:block fade-up fade-up-delay-1">
-    <img src="https://user-images.githubusercontent.com/74038190/212284087-bbe7e430-757e-4901-90bf-4cd2ce3e1852.gif"
-      width="50"
-      style="filter: brightness(0) saturate(100%) invert(94%) sepia(11%) saturate(35%) hue-rotate(30deg) brightness(103%) contrast(91%);">
-  </a>
-  <h1 class="text-5xl font-bold mb-4 text-[#D1D1D1] fade-up fade-up-delay-2">Adrián Jiménez Jiménez</h1>
-  <p class="text-xl text-[#A0A0A0] mb-6 fade-up fade-up-delay-3">Full Stack Developer</p>
 
-  <div class="flex space-x-4 mb-6 fade-up fade-up-delay-3">
+<!-- ========================================================= -->
+<!-- HERO / INICIO -->
+<!-- ========================================================= -->
+
+<section id="inicio" class="relative flex min-h-[65vh] flex-col items-center justify-center
+         overflow-hidden border-b border-[#593280]/50
+         bg-gradient-to-b from-gray-950 via-gray-900 to-gray-900
+         px-6 pt-24 text-center">
+
+  <!-- Background glow -->
+  <div class="absolute left-1/2 top-1/2 h-[500px] w-[500px]
+           -translate-x-1/2 -translate-y-1/2
+           rounded-full bg-[#593280]/10 blur-3xl"></div>
+
+
+  <!-- Icono -->
+  <div class="relative mb-6 fade-up fade-up-delay-1">
+
+    <div class="absolute -inset-3 rounded-full
+           bg-[#593280]/20 blur-xl"></div>
+
+    <img src="assets/videos/Programming Computer.svg" width="150" height="150"
+      class="relative opacity-95 filter drop-shadow-[0_0_8px_rgba(168,85,247,0.5)]" alt="Code brackets animation" />
+
+  </div>
+
+
+  <!-- Nombre -->
+  <h1 class="relative mb-4 text-5xl font-extrabold tracking-tight
+           text-white md:text-6xl lg:text-7xl
+           fade-up fade-up-delay-2">
+    Adrián
+    <span class="text-[#A855F7]">
+      Jiménez Jiménez
+    </span>
+  </h1>
+
+
+  <!-- Profesión -->
+  <p class="mb-8 text-lg font-medium tracking-wide
+           text-gray-400 md:text-xl
+           fade-up fade-up-delay-3">
+    {{ languageService.t('fullStackDeveloper') }}
+    <span class="mx-2 text-[#593280]">•</span>
+    TypeScript & IA
+  </p>
+
+
+  <!-- Social -->
+  <div class="flex items-center gap-3 fade-up fade-up-delay-3">
+
     <!-- GitHub -->
-    <a href="https://github.com/AdrianJJim" target="_blank"
-      class="flex items-center justify-center p-3 cursor-pointer text-[#D1D1D1] hover:text-[#593280] transition-colors duration-300">
-      <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24">
+    <a href="https://github.com/AdrianJJim" target="_blank" class="group flex h-14 w-14 items-center justify-center
+             rounded-xl border border-[#593280]/50
+             bg-gray-900/50 text-[#D1D1D1]
+             backdrop-blur-sm
+             transition-all duration-300
+             hover:-translate-y-1
+             hover:border-[#8B5CF6]
+             hover:bg-[#593280]/20
+             hover:text-white
+             hover:shadow-lg hover:shadow-[#593280]/30">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24">
         <path fill="currentColor" fill-rule="evenodd"
           d="M12.006 2a9.85 9.85 0 0 0-6.484 2.44a10.32 10.32 0 0 0-3.393 6.17a10.48 10.48 0 0 0 1.317 6.955a10.05 10.05 0 0 0 5.4 4.418c.504.095.683-.223.683-.494c0-.245-.01-1.052-.014-1.908c-2.78.62-3.366-1.21-3.366-1.21a2.7 2.7 0 0 0-1.11-1.5c-.907-.637.07-.621.07-.621c.317.044.62.163.885.346c.266.183.487.426.647.71c.135.253.318.476.538.655a2.08 2.08 0 0 0 2.37.196c.045-.52.27-1.006.635-1.37c-2.219-.259-4.554-1.138-4.554-5.07a4.02 4.02 0 0 1 1.031-2.75a3.77 3.77 0 0 1 .096-2.713s.839-.275 2.749 1.05a9.26 9.26 0 0 1 5.004 0c1.906-1.325 2.74-1.05 2.74-1.05c.37.858.406 1.828.101 2.713a4.02 4.02 0 0 1 1.029 2.75c0 3.939-2.339 4.805-4.564 5.058a2.47 2.47 0 0 1 .679 1.897c0 1.372-.012 2.477-.012 2.814c0 .272.18.592.687.492a10.05 10.05 0 0 0 5.388-4.421a10.47 10.47 0 0 0 1.313-6.948a10.32 10.32 0 0 0-3.39-6.165A9.85 9.85 0 0 0 12.007 2Z"
           clip-rule="evenodd" />
       </svg>
     </a>
 
-    <!-- Linkedin -->
-    <a href="https://www.linkedin.com/in/adrianjimenezjimenez/" target="_blank"
-      class="flex items-center justify-center p-3 cursor-pointer text-[#D1D1D1] hover:text-[#593280] transition-colors duration-300">
-      <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24">
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/in/adrianjimenezjimenez/" target="_blank" class="group flex h-14 w-14 items-center justify-center
+             rounded-xl border border-[#593280]/50
+             bg-gray-900/50 text-[#D1D1D1]
+             backdrop-blur-sm
+             transition-all duration-300
+             hover:-translate-y-1
+             hover:border-[#8B5CF6]
+             hover:bg-[#593280]/20
+             hover:text-white
+             hover:shadow-lg hover:shadow-[#593280]/30">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24">
         <path fill="currentColor"
           d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z" />
       </svg>
     </a>
 
+
     <!-- Mail -->
-    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=adrijj2004@gmail.com" target="_blank"
-      class="flex items-center justify-center p-3 cursor-pointer text-[#D1D1D1] hover:text-[#593280] transition-colors duration-300">
-      <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24">
-      <path fill="currentColor"
-        d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h16q.825 0 1.413.588T22 6v12q0 .825-.587 1.413T20 20zm8-7l8-5V6l-8 5l-8-5v2z" />
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=adrijj2004@gmail.com" target="_blank" class="group flex h-14 w-14 items-center justify-center
+             rounded-xl border border-[#593280]/50
+             bg-gray-900/50 text-[#D1D1D1]
+             backdrop-blur-sm
+             transition-all duration-300
+             hover:-translate-y-1
+             hover:border-[#8B5CF6]
+             hover:bg-[#593280]/20
+             hover:text-white
+             hover:shadow-lg hover:shadow-[#593280]/30">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24">
+        <path fill="currentColor"
+          d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825-.412-1.412T4 4h16q.825 0 1.413.588T22 6v12q0 .825-.587 1.413T20 20zm8-7l8-5V6l-8 5l-8-5v2z" />
       </svg>
     </a>
+
   </div>
+
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 flex flex-col items-center gap-2
+           text-xs uppercase tracking-widest text-gray-600">
+    <!-- <span>Scroll</span> -->
+
+    <div class="h-8 w-px bg-gradient-to-b
+             from-[#593280] to-transparent"></div>
+  </div>
+
 </section>
 
 
 
-<!-- About me -->
-<section id="aboutMe" class="py-16 px-8">
-  <h2 class="text-4xl font-bold mb-8 text-center text-[#D1D1D1]">
-    About me
-  </h2>
-  <div class="p-6">
-    <div class="max-w-7xl mx-auto flex justify-center">
-      <app-about-me></app-about-me>
+<!-- ========================================================= -->
+<!-- ABOUT ME -->
+<!-- ========================================================= -->
+
+<section id="aboutMe" class="scroll-mt-28 px-6 py-20 md:px-8 md:py-28">
+
+  <div class="mx-auto mb-12 max-w-7xl">
+
+    <div class="flex items-center gap-4">
+
+      <span class="h-px w-12 bg-[#8B5CF6]"></span>
+
+      <span class="text-sm font-semibold uppercase
+               tracking-[0.25em] text-[#A855F7]">
+        {{ languageService.t('aboutMe') }}
+      </span>
+
+      <span class="h-px flex-1 bg-[#593280]/30"></span>
+
     </div>
+
+    <h2 class="mt-4 text-4xl font-extrabold tracking-tight
+             text-white md:text-5xl">
+      {{ languageService.t('whoIAm') }}
+    </h2>
+
+    <p class="mt-3 max-w-2xl text-gray-400">
+      {{ languageService.t('aboutText') }}
+    </p>
+
   </div>
+
+  <div class="mx-auto max-w-7xl">
+    <app-about-me></app-about-me>
+  </div>
+
 </section>
 
-<!-- Skills -->
-<section id="competencias-tecnicas" class="py-16 px-8"> 
-  <h2 class="text-4xl font-bold mb-8 text-center text-[#D1D1D1]">
-    Skills
-  </h2>
-  <div class="p-6">
-    <div class="max-w-7xl mx-auto flex justify-center">
-      <app-skills-card></app-skills-card>
+
+
+<!-- ========================================================= -->
+<!-- SKILLS -->
+<!-- ========================================================= -->
+
+<section id="competencias-tecnicas" class="scroll-mt-28 border-y border-[#593280]/20
+         bg-[#0d0b10] px-6 py-20 md:px-8 md:py-28">
+
+  <div class="mx-auto mb-12 max-w-7xl">
+
+    <div class="flex items-center gap-4">
+
+      <span class="h-px w-12 bg-[#8B5CF6]"></span>
+
+      <span class="text-sm font-semibold uppercase
+               tracking-[0.25em] text-[#A855F7]">
+        {{ languageService.t('skills') }}
+      </span>
+
+      <span class="h-px flex-1 bg-[#593280]/30"></span>
+
     </div>
+
+    <h2 class="mt-4 text-4xl font-extrabold tracking-tight
+             text-white md:text-5xl">
+      {{ languageService.t('technicalSkills') }}
+    </h2>
+
+    <p class="mt-3 max-w-2xl text-gray-400">
+      {{ languageService.currentLanguage === 'es' ? 'Tecnologías y herramientas que uso para crear aplicaciones.' :
+      'Technologies and tools I use to build applications.' }}
+    </p>
+
   </div>
+
+  <div class="mx-auto max-w-7xl">
+    <app-skills-card></app-skills-card>
+  </div>
+
 </section>
 
-<!-- Experince and education -->
-<section id="experiencia" class="px-8">
-  <app-long-card></app-long-card>
-</section>
 
-<!-- Projects -->
-<section id="proyectos-personales" class="py-16 px-8">
-  <h2 class="text-4xl font-bold mb-8 text-center text-[#D1D1D1]">Projects</h2>
-  <div class="p-6">
-    <div class="max-w-7xl mx-auto flex justify-center">
-      <app-card></app-card>
+
+<!-- ========================================================= -->
+<!-- EXPERIENCE -->
+<!-- ========================================================= -->
+
+<section id="experiencia" class="scroll-mt-28 px-6 py-20 md:px-8 md:py-28">
+
+  <div class="mx-auto max-w-7xl">
+
+    <div class="mb-12">
+
+      <div class="flex items-center gap-4">
+
+        <span class="h-px w-12 bg-[#8B5CF6]"></span>
+
+        <span class="text-sm font-semibold uppercase
+                 tracking-[0.25em] text-[#A855F7]">
+          {{ languageService.t('experience') }}
+        </span>
+
+        <span class="h-px flex-1 bg-[#593280]/30"></span>
+
+      </div>
+
+      <h2 class="mt-4 text-4xl font-extrabold tracking-tight
+               text-white md:text-5xl">
+        {{ languageService.t('myJourney') }}
+      </h2>
+
+      <p class="mt-3 max-w-2xl text-gray-400">
+        {{ languageService.currentLanguage === 'es' ? 'Mi experiencia profesional y formación académica.' : 'My
+        professional experience and educational background.' }}
+      </p>
+
     </div>
+
+    <app-long-card></app-long-card>
+
   </div>
+
 </section>
 
-<button (click)="scrollToTop()" class="fixed bottom-6 sm:bottom-24 right-6 w-12 h-12 rounded-lg border border-[#593280] 
-            flex items-center justify-center bg-transparent group shadow-lg 
-            transition-all duration-300 opacity-0 pointer-events-none" [class.opacity-100]="showScrollTopButton"
+
+
+<!-- ========================================================= -->
+<!-- PROJECTS -->
+<!-- ========================================================= -->
+
+<section id="proyectos-personales" class="scroll-mt-28 border-y border-[#593280]/20
+         bg-[#0d0b10] px-6 py-20 md:px-8 md:py-28">
+
+  <div class="mx-auto mb-12 max-w-7xl">
+
+    <div class="flex items-center gap-4">
+
+      <span class="h-px w-12 bg-[#8B5CF6]"></span>
+
+      <span class="text-sm font-semibold uppercase
+               tracking-[0.25em] text-[#A855F7]">
+        {{ languageService.t('projects') }}
+      </span>
+
+      <span class="h-px flex-1 bg-[#593280]/30"></span>
+
+    </div>
+
+    <h2 class="mt-4 text-4xl font-extrabold tracking-tight
+             text-white md:text-5xl">
+      {{ languageService.t('whatBuilt') }}
+    </h2>
+
+    <p class="mt-3 max-w-2xl text-gray-400">
+      {{ languageService.currentLanguage === 'es' ? 'Una selección de proyectos y aplicaciones personales que he
+      desarrollado.' : 'A selection of personal projects and applications I have developed.' }}
+    </p>
+
+  </div>
+
+  <div class="mx-auto max-w-7xl">
+    <app-card></app-card>
+  </div>
+
+</section>
+
+
+
+<!-- SCROLL TO TOP -->
+
+<button (click)="scrollToTop()" class="group fixed bottom-6 right-6 z-50
+         flex h-12 w-12 items-center justify-center
+         rounded-xl border border-[#593280]/60
+         bg-gray-900/90 shadow-xl shadow-black/30
+         backdrop-blur-md
+         transition-all duration-300
+         hover:-translate-y-1
+         hover:border-[#8B5CF6]
+         hover:bg-[#593280]
+         hover:shadow-lg hover:shadow-[#593280]/30
+         opacity-0 pointer-events-none" [class.opacity-100]="showScrollTopButton"
   [class.pointer-events-auto]="showScrollTopButton">
 
-
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-    class="w-6 h-6 stroke-[#593280] group-hover:stroke-white transition-colors duration-300">
-
-    <path fill="#a8a8a8"
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="h-6 w-6 transition-transform duration-300
+           group-hover:-translate-y-1">
+    <path fill="currentColor" class="text-[#D1D1D1]"
       d="m12 4.836l-6.207 6.207l1.414 1.414L12 7.664l4.793 4.793l1.414-1.414zm0 5.65l-6.207 6.207l1.414 1.414L12 13.314l4.793 4.793l1.414-1.414z" />
   </svg>
 
 </button>
+
 
 <app-cta></app-cta>
 
