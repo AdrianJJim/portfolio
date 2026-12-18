@@ -1,167 +1,135 @@
-<section
-  class="relative overflow-hidden
-         border-y border-[#593280]/40
-         bg-gradient-to-br from-gray-900
-         via-[#17111f] to-gray-900"
->
+<section id="contacto" class="scroll-mt-24 px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+  <div class="mx-auto max-w-6xl">
+    <div class="surface-card relative overflow-hidden rounded-3xl p-7 sm:p-10 lg:p-12">
+      <!-- Subtle ambient glow -->
+      <div
+        class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-indigo-500/15 blur-3xl"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-sky-500/10 blur-3xl"
+        aria-hidden="true"
+      ></div>
 
-  <!-- Glow central -->
-  <div
-    class="absolute left-1/2 top-1/2
-           h-[400px] w-[700px]
-           -translate-x-1/2 -translate-y-1/2
-           rounded-full
-           bg-[#593280]/10
-           blur-3xl"
-  ></div>
+      <div class="relative grid gap-10 lg:grid-cols-12 lg:items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+            <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"></span>
+            <span>{{ languageService.t('openToOpportunities') }}</span>
+          </div>
 
+          <h2 class="mt-5 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
+            {{ languageService.t('letsWork') }}
+            <span class="bg-gradient-to-r from-indigo-400 via-violet-300 to-sky-300 bg-clip-text text-transparent">
+              {{ languageService.t('letsWorkAccent') }}
+            </span>
+          </h2>
 
-  <!-- Decoraciones -->
-  <div
-    class="absolute -left-20 top-1/2
-           h-40 w-40 -translate-y-1/2
-           rounded-full border border-[#593280]/20"
-  ></div>
+          <p class="mt-4 max-w-xl text-base leading-relaxed text-zinc-400">
+            {{ languageService.t('ctaDescription') }}
+          </p>
 
-  <div
-    class="absolute -right-20 top-1/2
-           h-56 w-56 -translate-y-1/2
-           rounded-full border border-[#593280]/20"
-  ></div>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a
+              [href]="'mailto:' + profile.email"
+              class="inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition-all hover:bg-indigo-400 hover:shadow-indigo-500/40"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+              </svg>
+              <span>{{ languageService.t('sendEmail') }}</span>
+            </a>
 
+            <a
+              [href]="profile.cvPdfUrl"
+              [attr.download]="profile.cvDownloadName"
+              class="inline-flex items-center gap-2 rounded-xl border border-white/[0.12] bg-white/[0.05] px-5 py-3 text-sm font-semibold text-zinc-100 transition-colors hover:border-white/25 hover:bg-white/[0.1] hover:text-white"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" />
+              </svg>
+              <span>{{ languageService.t('downloadCv') }}</span>
+            </a>
+          </div>
+        </div>
 
-  <div
-    class="relative mx-auto max-w-5xl
-           px-6 py-20 text-center
-           sm:py-24 md:px-8"
-  >
+        <!-- Right Direct Contact Cards -->
+        <div class="space-y-3 lg:col-span-5">
+          <!-- Email card -->
+          <div class="flex items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-zinc-950/70 p-4">
+            <div class="min-w-0">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Email</p>
+              <a
+                [href]="'mailto:' + profile.email"
+                class="mt-0.5 block truncate text-sm font-semibold text-zinc-100 hover:text-indigo-300"
+              >
+                {{ profile.email }}
+              </a>
+            </div>
+            <button
+              type="button"
+              (click)="copyToClipboard(profile.email, 'email')"
+              class="shrink-0 rounded-lg border border-white/[0.1] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-indigo-400/40 hover:bg-indigo-500/15 hover:text-white"
+            >
+              {{ copiedField() === 'email' ? languageService.t('emailCopied') : languageService.t('copyEmail') }}
+            </button>
+          </div>
 
-    <!-- Small label -->
-    <div class="mb-5 flex items-center justify-center gap-3">
+          <!-- Phone card -->
+          <div class="flex items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-zinc-950/70 p-4">
+            <div class="min-w-0">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                {{ languageService.t('callOrWhatsapp') }}
+              </p>
+              <a
+                [href]="profile.phoneHref"
+                class="mt-0.5 block truncate font-mono text-sm font-semibold text-zinc-100 hover:text-indigo-300"
+              >
+                {{ profile.phoneDisplay }}
+              </a>
+            </div>
+            <button
+              type="button"
+              (click)="copyToClipboard(profile.phoneDisplay, 'phone')"
+              class="shrink-0 rounded-lg border border-white/[0.1] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-indigo-400/40 hover:bg-indigo-500/15 hover:text-white"
+            >
+              {{ copiedField() === 'phone' ? languageService.t('phoneCopied') : languageService.t('copyPhone') }}
+            </button>
+          </div>
 
-      <span class="h-px w-10 bg-[#593280]"></span>
+          <!-- Social Links Row -->
+          <div class="grid grid-cols-2 gap-3">
+            <a
+              [href]="profile.linkedinUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-center gap-2 rounded-2xl border border-white/[0.08] bg-zinc-950/70 px-4 py-3 text-sm font-semibold text-zinc-200 transition-colors hover:border-indigo-400/40 hover:bg-indigo-500/10 hover:text-white"
+            >
+              <svg class="h-4 w-4 text-indigo-300" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z"
+                />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
 
-      <span
-        class="text-xs font-semibold uppercase
-               tracking-[0.3em] text-[#A855F7]"
-      >
-        {{ languageService.t('getInTouch') }}
-      </span>
-
-      <span class="h-px w-10 bg-[#593280]"></span>
-
+            <a
+              [href]="profile.githubUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-center gap-2 rounded-2xl border border-white/[0.08] bg-zinc-950/70 px-4 py-3 text-sm font-semibold text-zinc-200 transition-colors hover:border-indigo-400/40 hover:bg-indigo-500/10 hover:text-white"
+            >
+              <svg class="h-4 w-4 text-indigo-300" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.58.11.79-.25.79-.56v-2.17c-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.5 3.18-1.18 3.18-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.16v3.2c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"
+                />
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
-
-
-    <!-- Heading -->
-    <h2
-      class="mb-5 text-4xl font-extrabold tracking-tight
-             text-white sm:text-5xl md:text-6xl"
-    >
-      {{ languageService.currentLanguage === 'es' ? 'Trabajemos' : 'Let\'s Work' }}
-      <span class="text-[#A855F7]">
-        {{ languageService.currentLanguage === 'es' ? 'juntos.' : 'Together.' }}
-      </span>
-    </h2>
-
-
-    <!-- Description -->
-    <p
-      class="mx-auto mb-9 max-w-2xl
-             text-base leading-relaxed
-             text-gray-400 sm:text-lg"
-    >
-      {{ languageService.currentLanguage === 'es' ? 'Si buscas contratar, simplemente conectar, o ver si podemos crear algo increíble juntos, no dudes en escribir.' : 'Feel free to reach out if you\'re looking to hire, just want to connect, or see if we can build something amazing together.' }}
-    </p>
-
-
-    <!-- CTA -->
-    <div class="flex justify-center">
-
-      <a
-        href="https://mail.google.com/mail/?view=cm&fs=1&to=adrijj2004@gmail.com"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="group relative inline-flex items-center
-               gap-3 overflow-hidden rounded-xl
-               border border-[#8B5CF6]
-               bg-[#593280]/20
-               px-6 py-3.5
-               font-semibold text-white
-               shadow-lg shadow-[#593280]/20
-               transition-all duration-300
-               hover:-translate-y-1
-               hover:bg-[#593280]
-               hover:shadow-xl hover:shadow-[#593280]/40"
-      >
-
-        <!-- Animated background -->
-        <span
-          class="absolute inset-0
-                 origin-left scale-x-0
-                 bg-[#6D3FA3]
-                 transition-transform duration-500
-                 ease-[cubic-bezier(0.77,0,0.175,1)]
-                 group-hover:scale-x-100"
-        ></span>
-
-
-        <!-- Mail icon -->
-        <svg
-          class="relative z-10 h-5 w-5
-                 transition-transform duration-300
-                 group-hover:scale-110"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-        >
-          <path
-            d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825-.412-1.412T4 4h16q.825 0 1.413.588T22 6v12q0 .825-.587 1.413T20 20zm8-7l8-5V6l-8 5l-8-5v2z"
-          />
-        </svg>
-
-
-        <span class="relative z-10">
-          {{ languageService.t('contactMe') }}
-        </span>
-
-
-        <svg
-          class="relative z-10 h-4 w-4
-                 transition-transform duration-300
-                 group-hover:translate-x-1"
-          fill="none"
-          viewBox="0 0 14 10"
-        >
-          <path
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M1 5h12m0 0L9 1m4 4L9 9"
-          />
-        </svg>
-
-      </a>
-
-    </div>
-
-
-    <!-- Availability -->
-    <div
-      class="mt-8 flex items-center justify-center gap-2
-             text-sm text-gray-500"
-    >
-
-      <span
-        class="h-2 w-2 rounded-full
-               bg-green-400
-               shadow-lg shadow-green-400/50"
-      ></span>
-
-      {{ languageService.t('openToOpportunities') }}
-
-    </div>
-
   </div>
-
 </section>

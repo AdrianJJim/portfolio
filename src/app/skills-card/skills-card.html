@@ -1,203 +1,90 @@
-<div class="relative mx-auto w-full max-w-6xl
-         overflow-hidden rounded-3xl
-         border border-[#A855F7]/20
-         bg-[#0f0a18]/70
-         shadow-[0_20px_60px_rgba(0,0,0,0.35)]
-         backdrop-blur-xl
-         reveal" #revealElement>
-
-  <!-- Glow decorativo -->
-  <div class="pointer-events-none absolute -right-32 -top-32
-           h-64 w-64 rounded-full
-           bg-[#8B5CF6]/10 blur-3xl"></div>
-
-  <div class="pointer-events-none absolute -bottom-32 -left-32
-           h-64 w-64 rounded-full
-           bg-[#593280]/10 blur-3xl"></div>
-
-
-  <!-- ===================================================== -->
-  <!-- HEADER -->
-  <!-- ===================================================== -->
-
-  <div class="relative border-b border-[#593280]/30
-           bg-[#15101d]/80
-           px-5 py-5
-           sm:px-7">
-
-    <div class="flex items-center gap-3">
-
-      <!-- Icono decorativo -->
-      <div class="flex h-9 w-9 items-center justify-center
-               rounded-xl
-               border border-[#A855F7]/30
-               bg-[#593280]/20
-               text-[#A855F7]
-               shadow-[0_0_15px_rgba(168,85,247,0.08)]">
-
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-          stroke-width="1.8">
-          <path stroke-linecap="round" stroke-linejoin="round"
-            d="M9 3H5a2 2 0 0 0-2 2v4m6-6h6a2 2 0 0 1 2 2v4m-8 8H5a2 2 0 0 1-2-2v-4m6 6h6a2 2 0 0 0 2-2v-4" />
-        </svg>
-
-      </div>
-
-
-      <div>
-
-        <p class="text-xs font-semibold uppercase
-           tracking-[0.25em] text-[#A855F7]">
-          {{ languageService.t('technologies') }}
-        </p>
-
-        <h3 class="mt-0.5 text-lg font-bold text-white">
-          {{ languageService.t('technicalStack') }}
-        </h3>
-
-      </div>
-
-    </div>
-
-  </div>
-
-
-
-  <!-- ===================================================== -->
-  <!-- CONTENT -->
-  <!-- ===================================================== -->
-
-  <div class="relative">
-
-    <div *ngFor="let card of cards; let i = index" class="group relative
-             border-b border-[#593280]/25
-             last:border-b-0
-             transition-all duration-500
-             hover:bg-[#17101f]/70">
-
-      <!-- ================================================= -->
-      <!-- CONTENT -->
-      <!-- ================================================= -->
-
-      <div class="flex flex-col md:flex-row">
-
-        <!-- =============================================== -->
-        <!-- CATEGORY / TITLE -->
-        <!-- =============================================== -->
-
-        <div class="relative
-                 flex w-full items-center
-                 px-5 py-5
-                 md:w-[27%]
-                 md:px-7 md:py-7">
-
-          <!-- Línea lateral -->
-          <div class="absolute left-0 top-1/2
-                   h-8 w-[3px]
-                   -translate-y-1/2
-                   rounded-r-full
-                   bg-gradient-to-b
-                   from-[#A855F7]
-                   to-[#593280]
-                   transition-all duration-500
-                   group-hover:h-12"></div>
-
-
-          <div class="flex items-center gap-4">
-
-            <!-- Icono decorativo de categoría -->
-            <div class="flex h-10 w-10 shrink-0
-                     items-center justify-center
-                     rounded-xl
-                     border border-[#593280]/40
-                     bg-[#593280]/10
-                     text-[#A855F7]
-                     transition-all duration-300
-                     group-hover:border-[#A855F7]/50
-                     group-hover:bg-[#593280]/25
-                     group-hover:shadow-[0_0_18px_rgba(168,85,247,0.15)]">
-
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform duration-300
-                       group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="m8 9-3 3 3 3m8-6 3 3-3 3M14 5l-4 14" />
-              </svg>
-
-            </div>
-
-
-            <!-- Título -->
-            <h4 class="text-lg font-bold
-                     text-white
-                     transition-colors duration-300
-                     group-hover:text-[#C084FC]">
-              {{ languageService.t(card.title) }}
-            </h4>
-
+<div class="grid gap-5 md:grid-cols-2">
+  @for (category of categories; track category.id) {
+    <div
+      class="surface-card surface-card-hover relative overflow-hidden rounded-2xl p-6 sm:p-7"
+      [class.md:col-span-2]="category.featured"
+      [class.border-indigo-400/30]="category.featured"
+    >
+      @if (category.featured) {
+        <div
+          class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/80 to-transparent"
+          aria-hidden="true"
+        ></div>
+      }
+      <!-- Category Header -->
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-indigo-400/25 bg-indigo-500/10 text-indigo-300"
+          >
+            @switch (category.id) {
+              @case ('ai') {
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
+                </svg>
+              }
+              @case ('frontend') {
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              }
+              @case ('backend') {
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+                </svg>
+              }
+              @case ('databases') {
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                </svg>
+              }
+              @default {
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z" />
+                </svg>
+              }
+            }
           </div>
 
+          <div>
+            <h3 class="font-display text-lg font-bold text-white">
+              {{ category.title[languageService.language()] }}
+            </h3>
+            <p class="text-xs text-zinc-400">
+              {{ category.subtitle[languageService.language()] }}
+            </p>
+          </div>
         </div>
 
+        <span class="rounded-md bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] text-zinc-500">
+          {{ category.skills.length }}
+        </span>
+      </div>
 
-
-        <!-- =============================================== -->
-        <!-- SKILLS -->
-        <!-- =============================================== -->
-
-        <div class="w-full
-                 px-5 pb-6
-                 md:w-[73%]
-                 md:px-7 md:py-7">
-
-          <div class="flex flex-wrap gap-2.5">
-
-            <div *ngFor="let skill of card.skills" class="group/skill inline-flex
-                     items-center gap-2.5
-                     rounded-xl
-                     border border-[#593280]/40
-                     bg-[#121018]/80
-                     px-3 py-2
-                     transition-all duration-300
-                     hover:-translate-y-1
-                     hover:border-[#8B5CF6]/70
-                     hover:bg-[#21152c]
-                     hover:shadow-[0_8px_25px_rgba(89,50,128,0.2)]">
-
-              <!-- ICON -->
-              <div class="flex h-8 w-8 shrink-0
-                       items-center justify-center
-                       rounded-lg
-                       bg-white/[0.03]
-                       ring-1 ring-white/[0.05]
-                       transition-all duration-300
-                       group-hover/skill:bg-[#593280]/20
-                       group-hover/skill:ring-[#A855F7]/20">
-
-                <img [src]="skill.img" [alt]="skill.name" class="h-5 w-5 object-contain
-                         transition-transform duration-300
-                         group-hover/skill:scale-110" />
-
-              </div>
-
-
-              <!-- NAME -->
-              <span class="whitespace-nowrap
-                       text-sm font-medium
-                       text-gray-300
-                       transition-colors duration-300
-                       group-hover/skill:text-white">
-                {{ skill.name }}
+      <!-- Skills Pills -->
+      <div class="mt-5 flex flex-wrap gap-2 border-t border-white/[0.06] pt-5">
+        @for (skill of category.skills; track skill.name) {
+          <div
+            class="group/pill inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-zinc-900/80 px-3 py-2 text-sm font-medium text-zinc-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-400/40 hover:bg-indigo-500/10 hover:text-white"
+          >
+            @if (skill.img) {
+              <img
+                [src]="skill.img"
+                [alt]="skill.name"
+                class="h-4 w-4 shrink-0 object-contain transition-transform duration-200 group-hover/pill:scale-110"
+                loading="lazy"
+              />
+            } @else {
+              <span
+                class="flex h-4 w-4 shrink-0 items-center justify-center rounded bg-indigo-500/20 font-mono text-[9px] font-bold text-indigo-300"
+              >
+                {{ skill.badgeText }}
               </span>
-
-            </div>
-
+            }
+            <span>{{ skill.name }}</span>
           </div>
-
-        </div>
-
+        }
       </div>
-
     </div>
-
-  </div>
-
+  }
 </div>
