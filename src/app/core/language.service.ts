@@ -83,6 +83,7 @@ export class LanguageService {
 
       // Projects & Skills
       viewOnGitHub: 'Ver en GitHub',
+      tryDemo: 'Probar demo',
       technologies: 'Stack utilizado',
       highlights: 'Logros clave',
 
@@ -171,6 +172,7 @@ export class LanguageService {
 
       // Projects & Skills
       viewOnGitHub: 'View on GitHub',
+      tryDemo: 'Try demo',
       technologies: 'Tech stack',
       highlights: 'Key impact',
 

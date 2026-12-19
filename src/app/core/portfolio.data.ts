@@ -56,6 +56,7 @@ export interface ProjectItem {
   category: LocalizedText;
   imgUrl: string;
   github: string;
+  demoUrl?: string;
   description: LocalizedText;
   highlights: { es: string[]; en: string[] };
   skills: SkillItem[];
@@ -81,7 +82,7 @@ export const PROFILE = {
   githubUrl: 'https://github.com/AdrianJJim',
   linkedinUrl: 'https://www.linkedin.com/in/adrianjimenezjimenez/',
   portfolioUrl: 'https://adrianjjim.github.io/portfolio',
-  cvPdfUrl: 'assets/documents/CV_Adrian_Jimenez.pdf',
+  cvPdfUrl: 'assets/documents/CV_Adrian_Jimenez.pdf?v=2',
   cvDownloadName: 'CV_Adrian_Jimenez_Jimenez.pdf',
   avatarUrl: 'assets/images/adrian-profile.jpg',
   languages: {
@@ -184,6 +185,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       { name: 'Node.js', img: 'assets/icons/akar-icons--node-fill.png' },
       { name: 'MongoDB', img: 'assets/icons/vscode-icons--file-type-mongo.png' },
       { name: 'APIs REST', img: 'assets/icons/dashicons--rest-api.png' },
+      { name: 'JSON', badgeText: '{}' },
       { name: 'OAuth', img: 'assets/icons/cbi--oauth.png' },
       { name: 'Tailwind CSS', img: 'assets/icons/devicon--tailwindcss.png' },
       { name: 'Bootstrap', img: 'assets/icons/devicon--bootstrap.png' },
@@ -367,6 +369,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: 'PHP', img: 'assets/icons/material-icon-theme--php-elephant-pink.png' },
       { name: 'Laravel', img: 'assets/icons/logos--laravel.png' },
       { name: 'APIs REST', img: 'assets/icons/dashicons--rest-api.png' },
+      { name: 'JSON', badgeText: '{}' },
       { name: 'OAuth', img: 'assets/icons/cbi--oauth.png' },
     ],
   },
@@ -407,6 +410,35 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    title: 'GymTrack',
+    category: { es: 'Full Stack · PWA', en: 'Full Stack · PWA' },
+    imgUrl: 'assets/images/gymtrack.png',
+    github: 'https://github.com/AdrianJJim/gym-tracker',
+    demoUrl: 'https://gym-tracker-psi-smoky.vercel.app/demo',
+    description: {
+      es: 'Aplicación web PWA mobile-first para planificar rutinas de entrenamiento, comidas, macronutrientes y déficit calórico con gráficos en tiempo real, multiusuario con Supabase (RLS) e importación/exportación completa a Excel (.xlsx).',
+      en: 'Mobile-first PWA to track weekly workouts, meal plans, macronutrients, and caloric deficit with real-time charts, multi-user authentication via Supabase (RLS), and full Excel (.xlsx) import/export.',
+    },
+    highlights: {
+      es: [
+        'PWA interactiva en React, TypeScript y Tailwind CSS',
+        'Supabase (Auth + RLS), gráficas Recharts y Excel (.xlsx)',
+      ],
+      en: [
+        'Interactive PWA built with React, TypeScript & Tailwind CSS',
+        'Supabase (Auth + RLS), Recharts analytics & Excel (.xlsx)',
+      ],
+    },
+    skills: [
+      { name: 'React.js', img: 'assets/icons/devicon--react.png' },
+      { name: 'TypeScript', img: 'assets/icons/skill-icons--typescript.png' },
+      { name: 'Tailwind CSS', img: 'assets/icons/devicon--tailwindcss.png' },
+      { name: 'Supabase', badgeText: 'SB' },
+      { name: 'Recharts', badgeText: 'RC' },
+      { name: 'ExcelJS', badgeText: 'XL' },
+    ],
+  },
   {
     title: 'BikeTrack',
     category: { es: 'Full Stack · Gestión', en: 'Full Stack · Management' },
