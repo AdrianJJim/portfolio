@@ -95,8 +95,8 @@ export const PROFILE = {
     ],
   },
   mobility: {
-    es: ['Carnet de conducir B y A2', 'Vehículo propio', 'Disponibilidad para desplazamientos'],
-    en: ['Driving licences B & A2', 'Own vehicle', 'Available for travel'],
+    es: ['Carnet de conducir B y A2', 'Vehículo propio', 'Disponibilidad para desplazamientos y cambio de residencia'],
+    en: ['Driving licences B & A2', 'Own vehicle', 'Available for travel & relocation'],
   },
   aboutParagraphs: {
     es: [
@@ -145,7 +145,7 @@ export const HERO_METRICS: HeroMetric[] = [
   {
     value: { es: 'Inglés B2', en: 'English B2' },
     label: { es: 'Español nativo', en: 'Native Spanish' },
-    detail: { es: 'Vehículo propio y movilidad', en: 'Own vehicle & travel-ready' },
+    detail: { es: 'Vehículo propio y movilidad geográfica', en: 'Own vehicle & open to relocation' },
   },
 ];
 

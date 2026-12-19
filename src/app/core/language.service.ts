@@ -27,7 +27,7 @@ export class LanguageService {
       closeMenu: 'Cerrar menú',
 
       // Hero
-      availableStatus: 'Disponible para nuevas oportunidades · Sevilla / Remoto',
+      availableStatus: 'Disponible para nuevas oportunidades · Presencial, híbrido o remoto',
       roleSubtitle: 'Desarrollador Full Stack · React, Node.js, APIs, Docker & IA',
       heroSummary:
         'Construyo aplicaciones web, APIs REST y entornos con Docker apoyándome en Inteligencia Artificial para automatizar procesos, acelerar entregas y generar impacto real en negocio.',
@@ -94,7 +94,7 @@ export class LanguageService {
         'Estoy abierto a incorporarme a equipos donde pueda aportar valor desde el primer día en desarrollo Full Stack, automatización o proyectos con IA.',
       sendEmail: 'Enviar correo',
       callOrWhatsapp: 'Teléfono',
-      openToOpportunities: 'Disponibilidad inmediata · Sevilla, híbrido o remoto',
+      openToOpportunities: 'Disponibilidad inmediata · Abierto a desplazamiento, cambio de residencia o remoto',
 
       // Footer
       footerRole: 'Desarrollador Full Stack · React, Node.js, APIs, Docker & IA',
@@ -115,7 +115,7 @@ export class LanguageService {
       closeMenu: 'Close menu',
 
       // Hero
-      availableStatus: 'Open to new opportunities · Seville / Remote',
+      availableStatus: 'Open to new opportunities · On-site, hybrid or remote',
       roleSubtitle: 'Full Stack Developer · React, Node.js, APIs, Docker & AI',
       heroSummary:
         'I build web applications, REST APIs, and Dockerized environments leveraging Artificial Intelligence to automate workflows, accelerate delivery, and drive measurable business impact.',
@@ -182,7 +182,7 @@ export class LanguageService {
         'I am ready to join an engineering team where I can deliver value from day one across Full Stack development, automation, or AI-driven products.',
       sendEmail: 'Send email',
       callOrWhatsapp: 'Phone',
-      openToOpportunities: 'Available immediately · Seville, hybrid or remote',
+      openToOpportunities: 'Available immediately · Open to relocation, travel or remote',
 
       // Footer
       footerRole: 'Full Stack Developer · React, Node.js, APIs, Docker & AI',
